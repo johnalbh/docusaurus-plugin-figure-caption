@@ -1,0 +1,46 @@
+/* ==========================================================================
+   docusaurus-plugin-figure-caption — Default Styles
+   
+   Import in your Docusaurus project:
+     @import 'docusaurus-plugin-figure-caption/styles';
+   
+   Or in docusaurus.config.ts:
+     theme: { customCss: ['docusaurus-plugin-figure-caption/styles'] }
+   ========================================================================== */
+
+.figure-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.figure-caption {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700, #555);
+  font-style: italic;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+/* Dark mode support (Docusaurus) */
+[data-theme='dark'] .figure-caption {
+  color: var(--ifm-color-emphasis-500, #aaa);
+}
+
+/* When caption is on top */
+.figure-container .figure-caption:first-child {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}

@@ -1,0 +1,10 @@
+src
+tests
+*.config.ts
+tsconfig.json
+.gitignore
+.npmignore
+pnpm-lock.yaml
+pnpm-workspace.yaml
+coverage
+.github

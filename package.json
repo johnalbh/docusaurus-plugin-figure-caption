@@ -1,0 +1,84 @@
+{
+  "name": "docusaurus-plugin-figure-caption",
+  "version": "1.0.0",
+  "description": "A remark plugin that auto-wraps images in <figure> with numbered <figcaption> and cross-reference support. Works with Docusaurus, MDX, and any unified/remark pipeline.",
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "remark",
+    "remark-plugin",
+    "unified",
+    "mdx",
+    "figure",
+    "figcaption",
+    "caption",
+    "image",
+    "numbering",
+    "cross-reference",
+    "markdown",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "John Lopez",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johnalbh/docusaurus-plugin-figure-caption.git"
+  },
+  "homepage": "https://github.com/johnalbh/docusaurus-plugin-figure-caption#readme",
+  "bugs": {
+    "url": "https://github.com/johnalbh/docusaurus-plugin-figure-caption/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "styles/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles": "./styles/figure-caption.css",
+    "./styles/*": "./styles/*"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.0.0",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0",
+    "unified": "^11.0.5",
+    "vitest": "^3.1.0"
+  },
+  "peerDependencies": {
+    "@docusaurus/types": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@docusaurus/types": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
