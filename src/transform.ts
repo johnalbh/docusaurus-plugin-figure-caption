@@ -1,5 +1,5 @@
-import type { Image } from 'mdast';
 import type { ResolvedOptions } from './types.js';
+import type { Image } from 'mdast';
 
 /**
  * MdxJsxAttribute — a single JSX attribute in the AST.
