@@ -4,8 +4,6 @@
  * @packageDocumentation
  */
 
-import type { Root } from 'mdast';
-
 /**
  * Numbering mode for figure captions.
  *
@@ -106,9 +104,3 @@ export interface FigureRef {
   /** The anchor ID on the <figure> element */
   id: string;
 }
-
-/**
- * A remark plugin is a function that returns a transformer.
- * The transformer receives the MDAST root and mutates it.
- */
-export type RemarkPlugin = (tree: Root) => void;

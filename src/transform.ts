@@ -1,4 +1,4 @@
-import type { Image, Parent } from 'mdast';
+import type { Image } from 'mdast';
 import type { ResolvedOptions } from './types.js';
 
 /**
@@ -139,10 +139,10 @@ export function extractTag(
 
 /**
  * Extract caption text from normalized image data based on the configured source.
+ * Assumes the alt text has already been cleaned (tags stripped).
  */
 export function extractCaption(img: NormalizedImage, options: ResolvedOptions): string {
-  const { tag, cleanAlt } = extractTag(img.alt, options.tagPattern);
-  const alt = cleanAlt;
+  const alt = img.alt;
   const title = img.title?.trim() ?? '';
 
   switch (options.captionSource) {
@@ -161,7 +161,7 @@ export function extractCaption(img: NormalizedImage, options: ResolvedOptions): 
  * Clean markdown formatting from caption text.
  * Removes *italic*, **bold**, etc.
  */
-export function cleanCaption(text: string): string {
+function cleanCaption(text: string): string {
   return text
     .replace(/\*{1,3}(.*?)\*{1,3}/g, '$1')
     .replace(/_{1,3}(.*?)_{1,3}/g, '$1')
@@ -173,7 +173,7 @@ export function cleanCaption(text: string): string {
  * Build the formatted caption label.
  * e.g. "Figure 1: Description of the image."
  */
-export function buildCaptionLabel(
+function buildCaptionLabel(
   captionText: string,
   figureNumber: number | false,
   options: ResolvedOptions
@@ -193,18 +193,6 @@ export function buildCaptionLabel(
  */
 export function shouldExclude(url: string, exclude: RegExp[]): boolean {
   return exclude.some((pattern) => pattern.test(url));
-}
-
-/**
- * Check if parent is a table-related node.
- */
-export function isInsideTable(_node: any, ancestors: Parent[]): boolean {
-  return ancestors.some(
-    (ancestor) =>
-      ancestor.type === 'table' ||
-      ancestor.type === 'tableRow' ||
-      ancestor.type === 'tableCell'
-  );
 }
 
 /**
